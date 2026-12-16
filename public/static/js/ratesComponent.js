@@ -88,13 +88,13 @@ const RATE_GROUPS = [
 // app/services/fx_rates.py). Card and money-transfer rates aren't converted (a
 // euro card or a transfer from Europe gets its own rate): they're the providers'
 // real rates in that currency ("native" in current_rates.json, from
-// app/services/native_rates.py). The payment apps in DOLLAR_APPS turn deposits into
-// dollars (USDC), so without a real rate they show their dollar rate converted, as
-// an estimate.
+// app/services/native_rates.py). CacaoCash takes euros and pounds but turns them into
+// dollars, so there it shows its dollar rate converted, as an estimate. Apps are
+// hidden in currencies they don't take.
 // The choice is remembered in localStorage; /euro sets ARSRATES_CURRENCY to open
 // in euros.
 const CURRENCIES = ["USD", "EUR", "GBP", "CAD", "AUD"];
-const DOLLAR_APPS = ["PEANUT", "CACAO"];
+const DOLLAR_APPS = { CACAO: ["EUR", "GBP"] };   // app: currencies it takes
 const CONVERTIBLE = ["BLUE", "CRYPTO", "OFFICIAL", "MEP", "CCL", "TARJETA", "MAYORISTA"];
 const CURRENCY_KEY = "arsrates_currency";
 const readCurrency = () => {
@@ -122,11 +122,12 @@ function convertRates(ratesData, currency, fx) {
   const perUsd = fx.latest[currency];
   const div = (v) => (v == null ? v : v / perUsd);
   const rates = {};
-  [...CONVERTIBLE, ...DOLLAR_APPS].forEach((key) => {
+  const apps = Object.keys(DOLLAR_APPS).filter((key) => DOLLAR_APPS[key].includes(currency));
+  [...CONVERTIBLE, ...apps].forEach((key) => {
     const r = ratesData.rates[key];
     if (!r) return;
     const converted = { ...r };
-    if (DOLLAR_APPS.includes(key)) converted.projected = true;
+    if (apps.includes(key)) converted.projected = true;
     ["buy", "sell", "mid", "rate"].forEach((f) => { if (f in r) converted[f] = div(r[f]); });
     rates[key] = converted;
   });
@@ -264,9 +265,9 @@ const RATE_INFO = {
 // Explanations that differ in the other currencies (null = same as for dollars)
 const nativeInfo = (rateType, currency, estimated) => {
   const { one, many, from } = CURRENCY_TEXT[currency];
-  if (DOLLAR_APPS.includes(rateType) && estimated) {
+  if (rateType in DOLLAR_APPS && estimated) {
     const [name, text] = RATE_INFO[rateType];
-    return [name, `${text} Estimate: this is the app's dollar rate converted at the ECB rate. Your ${many} are turned into US dollars before you spend them, so you may get about 1% less. Check in the app which deposits it takes from your country.`];
+    return [name, `${text} Estimate: this is the app's dollar rate converted at the ECB rate. Your ${many} are turned into US dollars before you spend them, so you may get about 1% less.`];
   }
   switch (rateType) {
     case "BLUE":
@@ -891,7 +892,7 @@ const RatesContainer = () => {
     "div",
     { key: "note", className: "list-group-item d-block py-2 small text-muted currency-note" },
     (hasNative ? `WU, card and transfer rates are real ${currency} rates. ` : "") +
-      `D. rates, and payment apps marked (Est.), are dollar rates converted at the ECB rate of ${fxDate} (1 ${currency} = ${(1 / fx.latest[currency]).toFixed(4)} USD), with their 24h change in USD terms.`
+      `D. rates${shown.rates.CACAO ? " and Cacao" : ""} are dollar rates converted at the ECB rate of ${fxDate} (1 ${currency} = ${(1 / fx.latest[currency]).toFixed(4)} USD), with their 24h change in USD terms.`
   );
 
   const closeCompare = () => {
