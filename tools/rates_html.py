@@ -20,7 +20,7 @@ ROWS = ["BLUE", "OFFICIAL", "WU", "CRYPTO", "VISA", "AMEX", "MC", "PEANUT", "WAN
 # Dollar prices shown in euros converted at the ECB rate (CONVERTIBLE there)
 CONVERTIBLE = ["BLUE", "CRYPTO", "OFFICIAL", "MEP", "CCL", "TARJETA", "MAYORISTA"]
 # Payment apps that hold dollars: estimated the same way if there is no real rate
-DOLLAR_APPS = ["PEANUT", "WANDER", "CACAO"]
+DOLLAR_APPS = ["PEANUT", "CACAO"]
 MARKER = "<!-- RATES_HTML -->"
 HOME_URL = "https://arsrates.com/"
 

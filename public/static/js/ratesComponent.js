@@ -94,7 +94,7 @@ const RATE_GROUPS = [
 // The choice is remembered in localStorage; /euro sets ARSRATES_CURRENCY to open
 // in euros.
 const CURRENCIES = ["USD", "EUR", "GBP", "CAD", "AUD"];
-const DOLLAR_APPS = ["PEANUT", "WANDER", "CACAO"];
+const DOLLAR_APPS = ["PEANUT", "CACAO"];
 const CONVERTIBLE = ["BLUE", "CRYPTO", "OFFICIAL", "MEP", "CCL", "TARJETA", "MAYORISTA"];
 const CURRENCY_KEY = "arsrates_currency";
 const readCurrency = () => {
@@ -281,6 +281,8 @@ const nativeInfo = (rateType, currency, estimated) => {
       return ["TapTap Send", `Rate for sending ${many} to pesos with TapTap Send. Doesn't include fees.`];
     case "REMITLY":
       return ["Remitly", `Remitly's standard rate for sending ${many} from ${from}.${currency === "EUR" ? " Other euro countries can differ by about 0.5%." : ""} Doesn't include fees.`];
+    case "WANDER":
+      return ["Wander Wallet", "App for paying in pesos by QR code or bank transfer from a euro balance you load by bank transfer or Revolut; no Argentine bank account needed. Doesn't include fees: each payment costs $0.20, and loading may cost something too."];
     case "WISE":
       return ["Wise", `Rate for sending ${many} to pesos with Wise. Doesn't include fees.`];
     default:
@@ -864,15 +866,10 @@ const RatesContainer = () => {
       }, c))),
     React.createElement("div", { key: "info", className: "d-flex flex-wrap align-items-center gap-2 mt-2" }, [
       React.createElement("span", { key: "l" }, `Pesos per 1 ${converting ? currency : "USD"}`),
-      currency !== "USD" && React.createElement(
+      currency !== "USD" && !converting && React.createElement(
         "span",
         { key: "n", className: "text-muted" },
-        fxError
-          ? "Couldn't load exchange rates; showing USD."
-          : !converting
-          ? "Loading exchange rates…"
-          : (hasNative ? `WU, card and transfer rates are real ${currency} rates. ` : "") +
-            `D. rates, and payment apps marked (Est.), are dollar rates converted at the ECB rate of ${fxDate} (1 ${currency} = ${(1 / fx.latest[currency]).toFixed(4)} USD), with their 24h change in USD terms.`
+        fxError ? "Couldn't load exchange rates; showing USD." : "Loading exchange rates…"
       ),
       // Cards and WU quote US dollars, so the comparison only applies in USD
       currency === "USD" && React.createElement(
@@ -887,6 +884,14 @@ const RatesContainer = () => {
         "Quick comparison"
       ),
     ])
+  );
+
+  // Under the table: which rates are real in this currency and which are converted
+  const currencyNote = converting && React.createElement(
+    "div",
+    { key: "note", className: "list-group-item d-block py-2 small text-muted currency-note" },
+    (hasNative ? `WU, card and transfer rates are real ${currency} rates. ` : "") +
+      `D. rates, and payment apps marked (Est.), are dollar rates converted at the ECB rate of ${fxDate} (1 ${currency} = ${(1 / fx.latest[currency]).toFixed(4)} USD), with their 24h change in USD terms.`
   );
 
   const closeCompare = () => {
@@ -926,6 +931,7 @@ const RatesContainer = () => {
       currencyRow,
       headers,
       ...rows,
+      currencyNote,
       showCompare && React.createElement(QuickCompare, { key: "compare", rates: ratesData.rates, onClose: closeCompare }),
     ]
   );
