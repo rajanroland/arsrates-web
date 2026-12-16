@@ -647,3 +647,37 @@ a:focus-visible {
 .faq-item p {
     margin: 0 0 0.75rem;
 }
+
+/* Currency bar above the rates table (ratesComponent.js) */
+.currency-bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border: 1px solid var(--primary-dark);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.currency-btn {
+    min-height: 40px;
+    padding: 0;
+    border: 0;
+    border-left: 1px solid var(--primary-dark);
+    background: var(--surface);
+    color: var(--primary-dark);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.currency-btn:first-child {
+    border-left: 0;
+}
+
+.currency-btn[aria-pressed="true"] {
+    background: var(--primary-dark);
+    color: #FFFFFF;
+}
+
+.currency-btn:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -4px;
+}

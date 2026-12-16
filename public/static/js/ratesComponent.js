@@ -79,20 +79,22 @@ const GRID_COLUMNS = SHOW_VS_BLUE
 // for the "vs Blue" column.
 const RATE_GROUPS = [
   { label: "Getting cash pesos", keys: ["BLUE", "OFFICIAL", "WU", "CRYPTO"] },
-  { label: "Payment methods without an Argentine bank", keys: ["VISA", "AMEX", "MC", "PEANUT", "WANDER"] },
+  { label: "Payment methods without an Argentine bank", keys: ["VISA", "AMEX", "MC", "PEANUT", "WANDER", "CACAO"] },
   { label: "Needs an Argentine bank account", keys: ["TAPTAP", "REMITLY", "WISE", "ARQ"] },
   { label: "Other reference rates", keys: ["MEP", "CCL", "TARJETA", "MAYORISTA"] },
 ];
 
-// Currency selector: pesos per 1 USD (as scraped) or per 1 EUR/GBP/CAD/AUD/NZD,
-// converted at the ECB's daily reference rate (static/data/fx_rates.json, from
+// Currency bar: pesos per 1 USD (as scraped) or per 1 EUR/GBP/CAD/AUD, converted at the ECB's daily reference rate (static/data/fx_rates.json, from
 // app/services/fx_rates.py). Card and money-transfer rates aren't converted (a
-// euro card or a transfer from Europe gets its own rate): in euros they're the
-// providers' real euro rates ("native" in current_rates.json, from
-// app/services/native_rates.py), and in the other currencies they're hidden.
+// euro card or a transfer from Europe gets its own rate): they're the providers'
+// real rates in that currency ("native" in current_rates.json, from
+// app/services/native_rates.py). The payment apps in DOLLAR_APPS turn deposits into
+// dollars (USDC), so without a real rate they show their dollar rate converted, as
+// an estimate.
 // The choice is remembered in localStorage; /euro sets ARSRATES_CURRENCY to open
 // in euros.
-const CURRENCIES = ["USD", "EUR", "GBP", "CAD", "AUD", "NZD"];
+const CURRENCIES = ["USD", "EUR", "GBP", "CAD", "AUD"];
+const DOLLAR_APPS = ["PEANUT", "WANDER", "CACAO"];
 const CONVERTIBLE = ["BLUE", "CRYPTO", "OFFICIAL", "MEP", "CCL", "TARJETA", "MAYORISTA"];
 const CURRENCY_KEY = "arsrates_currency";
 const readCurrency = () => {
@@ -120,14 +122,15 @@ function convertRates(ratesData, currency, fx) {
   const perUsd = fx.latest[currency];
   const div = (v) => (v == null ? v : v / perUsd);
   const rates = {};
-  CONVERTIBLE.forEach((key) => {
+  [...CONVERTIBLE, ...DOLLAR_APPS].forEach((key) => {
     const r = ratesData.rates[key];
     if (!r) return;
     const converted = { ...r };
+    if (DOLLAR_APPS.includes(key)) converted.projected = true;
     ["buy", "sell", "mid", "rate"].forEach((f) => { if (f in r) converted[f] = div(r[f]); });
     rates[key] = converted;
   });
-  // What providers really quote in this currency (EUR only so far)
+  // What providers really quote in this currency
   Object.assign(rates, (ratesData.native || {})[currency]);
   return { ...ratesData, rates };
 }
@@ -144,6 +147,7 @@ const SHORT_LABELS = {
   WISE: "Wise",
   PEANUT: "Peanut",
   WANDER: "Wander",
+  CACAO: "Cacao",
   ARQ: "ARQ",
   CRYPTO: "D. Cripto",
   OFFICIAL: "D. Oficial",
@@ -173,14 +177,31 @@ const RATE_SOURCES = {
   TAPTAP: ["TapTap Send", "https://www.taptapsend.com/"],
   PEANUT: ["Peanut", "https://peanut.me/"],
   WANDER: ["Wander Wallet", "https://wanderwallet.io/"],
+  CACAO: ["CacaoCash", "https://cacaocash.com/fees"],
   ARQ: ["ARQ", "https://www.arqfinance.com/es-AR"],
 };
 
-// Links that differ when the table is in euros (the rest are the same)
-const RATE_SOURCES_EUR = {
-  WU: ["Western Union (Germany)", "https://www.westernunion.com/de/en/currency-converter/eur-to-ars-rate.html"],
-  WISE: ["Wise", "https://wise.com/gb/currency-converter/eur-to-ars-rate"],
-  REMITLY: ["Remitly's rate from Germany, via Wise's comparison", "https://www.remitly.com/de/en/argentina"],
+// Links and wording for the other currencies
+const CURRENCY_TEXT = {
+  EUR: { one: "euro", many: "euros", from: "Germany", site: "de/en", remitly: "de/en" },
+  GBP: { one: "pound", many: "pounds", from: "the UK", site: "gb/en", remitly: "gb/en" },
+  CAD: { one: "Canadian dollar", many: "Canadian dollars", from: "Canada", site: "ca/en", remitly: "ca/en" },
+  AUD: { one: "Australian dollar", many: "Australian dollars", from: "Australia", site: "au/en", remitly: "au/en" },
+};
+const nativeSource = (rateType, currency) => {
+  const t = CURRENCY_TEXT[currency];
+  const code = currency.toLowerCase();
+  if (rateType === "WU") {
+    return [`Western Union (${t.from})`, currency === "GBP"
+      ? "https://www.westernunion.com/gb/en/web/send-money/start"
+      : `https://www.westernunion.com/${t.site}/currency-converter/${code}-to-ars-rate.html`];
+  }
+  if (rateType === "WISE") return ["Wise", `https://wise.com/gb/currency-converter/${code}-to-ars-rate`];
+  if (rateType === "REMITLY") {
+    return [currency === "EUR" ? "Remitly's rate from Germany, via Wise's comparison" : `Remitly (${t.from})`,
+      `https://www.remitly.com/${t.remitly}/argentina`];
+  }
+  return null;
 };
 
 // "How we get these rates" (static page on arsrates.com; local on dev). Read
@@ -229,7 +250,8 @@ const RATE_INFO = {
   REMITLY: ["Remitly", "Remitly's standard rate (not the first-transfer promo rate). Doesn't include fees."],
   WISE: ["Wise", "Rate for sending dollars to pesos with Wise. Doesn't include fees."],
   PEANUT: ["Peanut", "App for paying Mercado Pago QR codes from a balance you load with dollars, euros or stablecoins (USDC, USDT); no Argentine bank account needed, but it asks for an ID check. Peanut says the rate includes the conversion and QR payments have no other fee."],
-  WANDER: ["Wander Wallet", "App for paying in pesos by QR code or bank transfer with dollars you load from a US bank account; no Argentine bank account needed. Doesn't include fees: loading costs $2 + 0.3%, each payment $0.20."],
+  CACAO: ["CacaoCash", "App for paying Argentine QR codes and sending pesos to an alias, CBU or CVU from a dollar balance; no DNI or Argentine bank account needed, but it checks your passport. This is the rate after its 2.5% fee on every payment. It doesn't count the 0.5% to 1.5% cashback CacaoCash advertises."],
+  WANDER: ["Wander Wallet", "App for paying in pesos by QR code or bank transfer from a balance you load by bank transfer (dollars or euros), Revolut or USDC; no Argentine bank account needed. Doesn't include fees: loading from a US bank costs $2 + 0.3%, each payment $0.20."],
   ARQ: ["ARQ", "App (formerly DolarApp) that holds dollars as USDC: the rate for turning them into pesos in your Argentine bank account. Doesn't include fees."],
   CRYPTO: ["Dólar Cripto", "The crypto dollar: what dollar stablecoins (like USDT) cost in pesos on Argentine crypto exchanges."],
   OFFICIAL: ["Dólar Oficial", "Official retail rate at banks."],
@@ -239,15 +261,31 @@ const RATE_INFO = {
   MAYORISTA: ["Dólar Mayorista (A3500)", "BCRA's wholesale reference rate, published on business days around 4 PM. Shows the latest published value."],
 };
 
-// Explanations that differ when the table is in euros
-const RATE_INFO_EUR = {
-  BLUE: ["Euro Blue (estimate)", "The dólar blue converted at the ECB euro rate. No one publishes a reliable street price for euro bills, and exchange houses may pay less for them than this, so ask before you change."],
-  WU: ["Western Union", "Rate for sending euros to pesos with Western Union. It was the same from Germany, the Netherlands, Spain, France and Italy when we checked. Doesn't include WU's fees."],
-  VISA: ["Visa", "Visa's rate for a card billed in euros. One rate per day for all card charges in pesos; Sunday and Monday use Saturday's rate. Assumes no foreign transaction fee."],
-  MC: ["Mastercard", "Mastercard's rate for a card billed in euros, published around 3 PM ET. Until then it's estimated (Est.) from Visa's euro rate. Saturday and Sunday use Friday's rate. Assumes no foreign transaction fee."],
-  TAPTAP: ["TapTap Send", "Rate for sending euros to pesos with TapTap Send; the same from every euro country it lists. Doesn't include fees."],
-  REMITLY: ["Remitly", "Remitly's rate for sending euros from Germany. Other euro countries can differ by about 0.5%. Doesn't include fees."],
-  WISE: ["Wise", "Rate for sending euros to pesos with Wise. Doesn't include fees."],
+// Explanations that differ in the other currencies (null = same as for dollars)
+const nativeInfo = (rateType, currency, estimated) => {
+  const { one, many, from } = CURRENCY_TEXT[currency];
+  if (DOLLAR_APPS.includes(rateType) && estimated) {
+    const [name, text] = RATE_INFO[rateType];
+    return [name, `${text} Estimate: this is the app's dollar rate converted at the ECB rate. Your ${many} are turned into US dollars before you spend them, so you may get about 1% less. Check in the app which deposits it takes from your country.`];
+  }
+  switch (rateType) {
+    case "BLUE":
+      return [`Dólar Blue in ${many} (estimate)`, `The dólar blue converted at the ECB rate. No one publishes a reliable street price for ${one} bills, and exchange houses may pay less for them than this, so ask before you change.`];
+    case "WU":
+      return ["Western Union", `Rate for sending ${many} to pesos with Western Union from ${from}.${currency === "EUR" ? " It was the same from the Netherlands, Spain, France and Italy when we checked." : ""} Doesn't include WU's fees.`];
+    case "VISA":
+      return ["Visa", `Visa's rate for a card billed in ${many}. One rate per day for all card charges in pesos; Sunday and Monday use Saturday's rate. Assumes no foreign transaction fee.`];
+    case "MC":
+      return ["Mastercard", `Mastercard's rate for a card billed in ${many}, published around 3 PM ET. Until then it's estimated (Est.) from Visa's rate. Saturday and Sunday use Friday's rate. Assumes no foreign transaction fee.`];
+    case "TAPTAP":
+      return ["TapTap Send", `Rate for sending ${many} to pesos with TapTap Send. Doesn't include fees.`];
+    case "REMITLY":
+      return ["Remitly", `Remitly's standard rate for sending ${many} from ${from}.${currency === "EUR" ? " Other euro countries can differ by about 0.5%." : ""} Doesn't include fees.`];
+    case "WISE":
+      return ["Wise", `Rate for sending ${many} to pesos with Wise. Doesn't include fees.`];
+    default:
+      return null;
+  }
 };
 
 // "vs Blue" compares each row with Blue buy (compra): what a cueva pays for a
@@ -393,8 +431,8 @@ const RateDisplay = ({ rateType, rateInfo, label, feedTimestamp, blueBuy, curren
   };
 
   // null = no link (AMEX); missing = DolarHoy
-  const source = (currency === "EUR" && RATE_SOURCES_EUR[rateType]) || RATE_SOURCES[rateType];
-  const info = (currency === "EUR" && RATE_INFO_EUR[rateType]) || RATE_INFO[rateType];
+  const source = (currency !== "USD" && nativeSource(rateType, currency)) || RATE_SOURCES[rateType];
+  const info = (currency !== "USD" && nativeInfo(rateType, currency, rateInfo.projected)) || RATE_INFO[rateType];
 
   return React.createElement(
     "div",
@@ -670,6 +708,14 @@ const RatesContainer = () => {
 
   useEffect(() => {
     try { localStorage.setItem(CURRENCY_KEY, currency); } catch (e) { /* storage blocked */ }
+    // The heading names the currency shown; back to the page's own text for its default
+    const title = document.querySelector(".home-title");
+    if (title) {
+      title.dataset.original = title.dataset.original || title.textContent;
+      title.textContent = currency === (window.ARSRATES_CURRENCY || "USD")
+        ? title.dataset.original
+        : `Current ${currency} to Peso (ARS) Rates`;
+    }
     // The "Charts" link under the table opens the charts in the same currency
     const chartsLink = document.getElementById("chartsLink");
     if (chartsLink) chartsLink.href = chartsUrl(null, currency);
@@ -807,33 +853,26 @@ const RatesContainer = () => {
     : null;
   const currencyRow = React.createElement(
     "div",
-    { className: "list-group-item py-2 small", key: "currency", style: { width: "100%" } },
-    React.createElement("div", { className: "d-flex flex-wrap align-items-center gap-2" }, [
-      React.createElement("label", { htmlFor: "currencySelect", key: "l", className: "mb-0" }, "Pesos per 1"),
-      React.createElement(
-        "select",
-        {
-          id: "currencySelect",
-          key: "s",
-          className: "form-select form-select-sm",
-          style: { width: "auto" },
-          value: currency,
-          onChange: (e) => setCurrency(e.target.value),
-        },
-        CURRENCIES.map((c) => React.createElement("option", { key: c, value: c }, c))
-      ),
-      React.createElement(
+    { className: "list-group-item d-block py-2 small", key: "currency", style: { width: "100%" } },
+    React.createElement("div", { key: "bar", className: "currency-bar", role: "group", "aria-label": "Currency" },
+      CURRENCIES.map((c) => React.createElement("button", {
+        key: c,
+        type: "button",
+        className: "currency-btn",
+        "aria-pressed": c === currency,
+        onClick: () => setCurrency(c),
+      }, c))),
+    React.createElement("div", { key: "info", className: "d-flex flex-wrap align-items-center gap-2 mt-2" }, [
+      React.createElement("span", { key: "l" }, `Pesos per 1 ${converting ? currency : "USD"}`),
+      currency !== "USD" && React.createElement(
         "span",
         { key: "n", className: "text-muted" },
-        currency === "USD"
-          ? ""
-          : fxError
+        fxError
           ? "Couldn't load exchange rates; showing USD."
-          : hasNative
-          ? `WU, card, app and transfer rates are real ${currency} rates. D. rates are dollar prices converted at the ECB rate of ${fxDate} (1 ${currency} = ${(1 / fx.latest[currency]).toFixed(4)} USD), with their 24h change in USD terms.`
-          : converting
-          ? `USD rates converted at the ECB rate of ${fxDate} (1 ${currency} = ${(1 / fx.latest[currency]).toFixed(4)} USD). Card and transfer rates are for US dollars, so they're hidden. 24h change is in USD terms.`
-          : "Loading exchange rates…"
+          : !converting
+          ? "Loading exchange rates…"
+          : (hasNative ? `WU, card and transfer rates are real ${currency} rates. ` : "") +
+            `D. rates, and payment apps marked (Est.), are dollar rates converted at the ECB rate of ${fxDate} (1 ${currency} = ${(1 / fx.latest[currency]).toFixed(4)} USD), with their 24h change in USD terms.`
       ),
       // Cards and WU quote US dollars, so the comparison only applies in USD
       currency === "USD" && React.createElement(

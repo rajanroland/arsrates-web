@@ -15,10 +15,12 @@ import os
 import re
 
 # Same order as the rates table (RATE_GROUPS in ratesComponent.js)
-ROWS = ["BLUE", "OFFICIAL", "WU", "CRYPTO", "VISA", "AMEX", "MC", "PEANUT", "WANDER",
+ROWS = ["BLUE", "OFFICIAL", "WU", "CRYPTO", "VISA", "AMEX", "MC", "PEANUT", "WANDER", "CACAO",
         "TAPTAP", "REMITLY", "WISE", "ARQ", "MEP", "CCL", "TARJETA", "MAYORISTA"]
 # Dollar prices shown in euros converted at the ECB rate (CONVERTIBLE there)
 CONVERTIBLE = ["BLUE", "CRYPTO", "OFFICIAL", "MEP", "CCL", "TARJETA", "MAYORISTA"]
+# Payment apps that hold dollars: estimated the same way if there is no real rate
+DOLLAR_APPS = ["PEANUT", "WANDER", "CACAO"]
 MARKER = "<!-- RATES_HTML -->"
 HOME_URL = "https://arsrates.com/"
 
@@ -51,11 +53,13 @@ def euro_data(data, site_dir):
     with open(os.path.join(site_dir, "static", "data", "fx_rates.json"), encoding="utf-8") as f:
         eur_per_usd = json.load(f)["latest"]["EUR"]
     rates = {}
-    for key in CONVERTIBLE:
+    for key in CONVERTIBLE + DOLLAR_APPS:
         r = data.get("rates", {}).get(key)
         if r:
             rates[key] = {k: (v / eur_per_usd if v is not None and k in ("buy", "sell", "rate") else v)
                           for k, v in r.items()}
+            if key in DOLLAR_APPS:
+                rates[key]["projected"] = True
     rates.update((data.get("native") or {}).get("EUR") or {})
     return {**data, "rates": rates}
 
