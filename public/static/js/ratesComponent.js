@@ -251,7 +251,7 @@ const RATE_INFO = {
   REMITLY: ["Remitly", "Remitly's standard rate (not the first-transfer promo rate). Doesn't include fees."],
   WISE: ["Wise", "Rate for sending dollars to pesos with Wise. Doesn't include fees."],
   PEANUT: ["Peanut", "App for paying Mercado Pago QR codes from a balance you load with dollars, euros or stablecoins (USDC, USDT); no Argentine bank account needed, but it asks for an ID check. Peanut says the rate includes the conversion and QR payments have no other fee."],
-  CACAO: ["CacaoCash", "App for paying Argentine QR codes and sending pesos to an alias, CBU or CVU from a dollar balance; no DNI or Argentine bank account needed, but it checks your passport. This is the rate after its 2.5% fee on every payment. It doesn't count the 0.5% to 1.5% cashback CacaoCash advertises."],
+  CACAO: ["CacaoCash", "App for paying Argentine QR codes and sending pesos to an alias, CBU or CVU from a dollar balance; no DNI or Argentine bank account needed, but it checks your passport. Doesn't include fees: it charges 2.5% on every payment, and advertises 0.5% to 1.5% cashback."],
   WANDER: ["Wander Wallet", "App for paying in pesos by QR code or bank transfer from a balance you load by bank transfer (dollars or euros), Revolut or USDC; no Argentine bank account needed. Doesn't include fees: loading from a US bank costs $2 + 0.3%, each payment $0.20."],
   ARQ: ["ARQ", "App (formerly DolarApp) that holds dollars as USDC: the rate for turning them into pesos in your Argentine bank account. Doesn't include fees."],
   CRYPTO: ["Dólar Cripto", "The crypto dollar: what dollar stablecoins (like USDT) cost in pesos on Argentine crypto exchanges."],

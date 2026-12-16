@@ -24,7 +24,7 @@ ARG = timezone(timedelta(hours=-3))   # Argentina, no daylight saving
 GROUPS = [
     ("Getting cash pesos (WU: headline rate, before fees)", ["BLUE", "OFFICIAL", "WU", "CRYPTO"]),
     ("Payment methods without an Argentine bank (cards: one rate per day, no foreign transaction fee; "
-     "Peanut: conversion included; Wander Wallet: before fees; CacaoCash: after its 2.5% fee)", ["VISA", "AMEX", "MC", "PEANUT", "WANDER", "CACAO"]),
+     "Peanut: conversion included; Wander Wallet and CacaoCash: before fees)", ["VISA", "AMEX", "MC", "PEANUT", "WANDER", "CACAO"]),
     ("Needs an Argentine bank account (headline rate, before fees)", ["TAPTAP", "REMITLY", "WISE", "ARQ"]),
     ("Other reference rates", ["MEP", "CCL", "TARJETA", "MAYORISTA"]),
 ]
@@ -40,7 +40,7 @@ NOTES = {
     "MC": "one rate per day, published around 3 PM ET",
     "AMEX": "one rate per day: A3500 from 2 business days before the charge",
     "PEANUT": "pay Mercado Pago QR codes with dollars, euros or stablecoins; no Argentine account needed, ID check required",
-    "CACAO": "pay QR codes or send pesos to an alias/CBU/CVU; after the 2.5% fee; no Argentine account needed, passport check required",
+    "CACAO": "pay QR codes or send pesos to an alias/CBU/CVU; 2.5% fee per payment not included; no Argentine account needed, passport check required",
     "WANDER": "pay in pesos by QR or transfer from a balance loaded by bank transfer (USD or EUR), Revolut or USDC; no Argentine account needed",
     "ARQ": "dollars (USDC) to pesos in an Argentine bank account",
 }
