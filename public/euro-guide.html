@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+    <!-- arsrates/app/templates/euro_guide.html (served at /euro-guide on arsrates.com, Guides > Guide for Euro
+         Accounts in the menu). For people living in Argentina with an account back home in euros. The comparison
+         is worked out in the browser from native.EUR in static/data/current_rates.json. -->
+
+    <head>
+        <!-- arsrates/app/templates/partials/head.html -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ARS Rates">
+<meta name="theme-color" content="#FFFFFF">
+
+<!-- Link previews (WhatsApp, social media). Each page sets its own description
+     and canonical address after this include. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ARS Rates">
+<meta property="og:title" content="ARS Rates: dollar to peso rates today in Argentina">
+<meta property="og:description" content="Blue, MEP, Western Union, Visa, Mastercard and AMEX rates side by side, updated every 15 minutes.">
+<meta property="og:image" content="https://arsrates.com/static/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ARS Rates: dollar to peso rates in Argentina, with the Sol de Mayo and Argentine flag colors">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Stylesheets -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/styles.css?v=d7675964ec">
+
+<!-- PWA/Icons -->
+<link rel="manifest" href="/static/manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="/static/images/apple-touch-icon.png">
+<link rel="icon" type="image/x-icon" href="/static/images/favicon.ico">
+<link rel="icon" type="image/png" sizes="192x192" href="/static/images/icon-192x192.png">
+        <title>Euros to Pesos in Argentina: Guide for European Bank Accounts | ARS Rates</title>
+        <meta name="description" content="Living in Argentina with a euro account back home? What TapTap Send, Western Union, Remitly, Wise, cards and euro bills really give you in pesos, after fees.">
+        <link rel="canonical" href="https://arsrates.com/euro-guide">
+        <!-- Update dateModified when the page changes ("Last reviewed" on the page) -->
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Euros to Pesos: Guide for Euro Accounts",
+  "url": "https://arsrates.com/euro-guide",
+  "dateModified": "2026-12-16",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "name": "ARS Rates",
+    "url": "https://arsrates.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ARS Rates",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://arsrates.com/static/images/icon-512x512.png"
+    }
+  }
+}
+        </script>
+    </head>
+
+    <body>
+        <!-- arsrates/app/templates/partials/navbar.html -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="https://arsrates.com/">
+            <svg class="brand-sun" viewBox="0 0 24 24" aria-hidden="true"><g stroke="#F6B40E" stroke-width="1.6" stroke-linecap="round"><line x1="12.0" y1="4.8" x2="12.0" y2="0.8"/><line x1="14.8" y1="5.3" x2="15.7" y2="3.1"/><line x1="17.1" y1="6.9" x2="19.9" y2="4.1"/><line x1="18.7" y1="9.2" x2="20.9" y2="8.3"/><line x1="19.2" y1="12.0" x2="23.2" y2="12.0"/><line x1="18.7" y1="14.8" x2="20.9" y2="15.7"/><line x1="17.1" y1="17.1" x2="19.9" y2="19.9"/><line x1="14.8" y1="18.7" x2="15.7" y2="20.9"/><line x1="12.0" y1="19.2" x2="12.0" y2="23.2"/><line x1="9.2" y1="18.7" x2="8.3" y2="20.9"/><line x1="6.9" y1="17.1" x2="4.1" y2="19.9"/><line x1="5.3" y1="14.8" x2="3.1" y2="15.7"/><line x1="4.8" y1="12.0" x2="0.8" y2="12.0"/><line x1="5.3" y1="9.2" x2="3.1" y2="8.3"/><line x1="6.9" y1="6.9" x2="4.1" y2="4.1"/><line x1="9.2" y1="5.3" x2="8.3" y2="3.1"/></g><circle cx="12" cy="12" r="5.6" fill="#F6B40E" stroke="#C48A05" stroke-width="0.8"/></svg>
+            ARS Rates
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="guidesMenu" role="button"
+                        data-bs-toggle="dropdown" aria-expanded="false">Guides</a>
+                    <ul class="dropdown-menu" aria-labelledby="guidesMenu">
+                        <li><a class="dropdown-item" href="https://arsrates.com/what-to-use">What Should I Use?</a></li>
+                        <li><a class="dropdown-item" href="https://arsrates.com/how-to">How to Use This Site</a></li>
+                        <li><a class="dropdown-item" href="https://arsrates.com/guide">Money Guide</a></li>
+                        <li><a class="dropdown-item" href="https://arsrates.com/euro-guide">Guide for Euro Accounts</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="chartsMenu" role="button"
+                        data-bs-toggle="dropdown" aria-expanded="false">Charts</a>
+                    <ul class="dropdown-menu" aria-labelledby="chartsMenu">
+                        <li><a class="dropdown-item" href="https://arsrates.com/history">Exchange rates</a></li>
+                        <li><a class="dropdown-item" href="https://arsrates.com/prices">Prices &amp; wages</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="wuMenu" role="button"
+                        data-bs-toggle="dropdown" aria-expanded="false" aria-label="Western Union">WU</a>
+                    <ul class="dropdown-menu" aria-labelledby="wuMenu">
+                        <li><a class="dropdown-item" href="https://arsrates.com/wu-guide">How to Get Pesos with WU</a></li>
+                        <li><a class="dropdown-item" href="https://api.arsrates.com/wu-locations">Find a WU Location</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="https://arsrates.com/exchange-houses">Exchange Houses</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="alertsLink" href="https://arsrates.com/features">Email Rates</a>
+                </li>
+            </ul>
+            <ul class="navbar-nav" id="authLinks">
+                <!-- Will be populated by JavaScript -->
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+        <main class="container" style="max-width: 800px;">
+            <h1 class="h2 mb-1">Euros to Pesos: Guide for Euro Accounts</h1>
+            <p class="small text-muted mb-3">Last reviewed: December 2026</p>
+            <p>For people who live in Argentina and still have a bank account or card in euros. Paying from a US
+                account? See the <a href="https://arsrates.com/guide">Money Guide</a>.</p>
+
+            <div class="alert alert-info">
+                <h2 class="h5 alert-heading">The short version</h2>
+                <ul class="mb-0">
+                    <li><strong>With an Argentine bank account or Mercado Pago:</strong> compare TapTap Send first. When we
+                        checked, it had the best rate and a fee of only €2.49.</li>
+                    <li><strong>For cash:</strong> Western Union. Its rate is about the same as TapTap's, but the fee is
+                        2% to 5%, depending on your country and the amount.</li>
+                    <li><strong>Cards</strong> give fewer pesos, and many European cards add a foreign currency fee.</li>
+                    <li><strong>Euro bills</strong> got less than a transfer when we checked. Keep them as a backup.</li>
+                </ul>
+            </div>
+
+            <h2 class="h4 mt-4" id="compare">What you get for a euro today</h2>
+            <p>Pesos for each euro you spend, with the fees we saw on December 16, 2026.</p>
+            <div class="row g-2 mb-2">
+                <div class="col-sm-6">
+                    <label for="country" class="form-label small fw-semibold mb-1">Your account is in</label>
+                    <select class="form-select" id="country">
+                        <option value="DE">Germany</option>
+                        <option value="ES">Spain</option>
+                        <option value="FR">France</option>
+                        <option value="IT">Italy</option>
+                        <option value="NL">Netherlands</option>
+                    </select>
+                </div>
+                <div class="col-sm-6">
+                    <label for="amount" class="form-label small fw-semibold mb-1">You send</label>
+                    <select class="form-select" id="amount">
+                        <option value="500">€500</option>
+                        <option value="1500">€1,500</option>
+                    </select>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-2">
+                    <thead>
+                        <tr>
+                            <th>Option</th>
+                            <th class="text-end">Fee</th>
+                            <th class="text-end">Pesos per euro</th>
+                            <th class="text-end">vs best</th>
+                        </tr>
+                    </thead>
+                    <tbody id="compareRows"></tbody>
+                </table>
+            </div>
+            <p class="small text-muted mb-1" id="ratesStatus">Loading today's rates…</p>
+            <p class="small text-muted">Fees can differ by account, and new customers often pay less, so check the app
+                before you send. Remitly's rate is the one from Germany; other euro countries can differ by about 0.5%.
+                The card row assumes no foreign currency fee. All rates, before fees, are on the
+                <a href="https://arsrates.com/euro">euro table</a>.</p>
+
+            <h2 class="h4 mt-5">1. Transfer to your Argentine account</h2>
+            <p>TapTap Send, Remitly and Wise pay pesos into an Argentine bank account (CBU) or a wallet like Mercado Pago
+                (CVU). From there you can pay by QR or bank transfer, which is also how many landlords like to be
+                paid.</p>
+            <ul>
+                <li><strong>TapTap Send</strong> had the best rate of the three. It charged €2.49 whatever the amount,
+                    from all the countries in the table and Ireland.</li>
+                <li><strong>Remitly</strong> also charged €2.49, at a lower rate. It shows new customers a better
+                    first-transfer rate, so compare its standard rate.</li>
+                <li><strong>Wise</strong> had the lowest rate and the highest fee of the three: €9.33 on €500 and €26.33 on
+                    €1,500.</li>
+            </ul>
+
+            <h2 class="h4 mt-5" id="wu">2. Cash from Western Union</h2>
+            <p>You send the money to yourself and pick up pesos with your passport. No Argentine account needed. These
+                are the fees Western Union's websites showed for cash pickup on December 16, 2026:</p>
+            <div class="table-responsive">
+                <table class="table table-sm">
+                    <thead>
+                        <tr><th>Sending from</th><th>€500, paid online</th><th>€1,500, paid online</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Netherlands</td><td>€12.50 (2.5%)</td><td>€30 (2%)</td></tr>
+                        <tr><td>France</td><td>€15 (3%)</td><td>€45 (3%)</td></tr>
+                        <tr><td>Spain</td><td>€17.50 (3.5%)</td><td>€52.50 (3.5%)</td></tr>
+                        <tr><td>Italy</td><td>€17.50 (3.5%)</td><td>€52.50 (3.5%)</td></tr>
+                        <tr><td>Germany</td><td>€25 (5%)</td><td>€52.50 (3.5%)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <ul>
+                <li><strong>Pay online, not in a shop.</strong> From the US, paying in person is cheaper. From Europe it
+                    isn't: on €500 it cost €30 instead of €25 in Germany, and €15.50 instead of €15 in France.</li>
+                <li><strong>How you pay online didn't change the fee.</strong> Card, bank payment, Apple Pay and Google Pay
+                    all cost the same. Avoid a credit card, since your bank may treat it as a cash advance.</li>
+                <li><strong>From Germany, send more at once.</strong> €200 cost €12.99, which is 6.5%.</li>
+                <li>Register on the Western Union site of the country where your account is, not the Argentine one.</li>
+            </ul>
+            <p>Picking up works the same as for dollars: see the <a href="https://arsrates.com/wu-guide">WU guide</a> for what to
+                bring and say, and the <a href="https://api.arsrates.com/wu-locations">WU finder</a> for branches that usually have
+                cash.</p>
+
+            <h2 class="h4 mt-5">3. Paying by card</h2>
+            <ul>
+                <li><strong>Visa and Mastercard</strong> convert pesos to euros at their own daily rate. It's
+                    lower than a good transfer, but it takes no effort.</li>
+                <li><strong>Check your card's foreign currency fee.</strong> It comes on top of the rate. Look for
+                    "Auslandseinsatzentgelt" (German), "comisión por cambio de divisa" (Spanish), "frais hors zone euro"
+                    (French) or "commissione valuta estera" (Italian) in your bank's price list.</li>
+                <li><strong>If a card machine offers to charge you in euros, choose pesos.</strong> Otherwise the
+                    shop's side sets the rate.</li>
+                <li><strong>AMEX:</strong> we haven't checked a real charge on a euro card yet. American Express in
+                    Germany says it converts pesos to US dollars and then to euros, and adds a 2% fee on cards like the
+                    Gold Card. So don't count on the no-markup rate we found on
+                    <a href="https://arsrates.com/amex-rate-argentina">US cards</a>.</li>
+            </ul>
+            <p>Have a euro AMEX? Send us the date, pesos and euros of one charge with the feedback button below, and we
+                can work out its rate.</p>
+
+            <h2 class="h4 mt-5">4. Payment apps</h2>
+            <p>Peanut, Wander Wallet and CacaoCash pay Argentine QR codes from a balance you load in euros, without an
+                Argentine account. We haven't tested any of them with euros, so start with a small amount.</p>
+            <ul>
+                <li><strong>Peanut</strong> says its rate includes all costs.</li>
+                <li><strong>Wander Wallet</strong> charges US$0.20 per payment. We don't know what loading euros
+                    costs.</li>
+                <li><strong>CacaoCash</strong> charges 2.5% on every payment, which isn't in the rate we show. It turns
+                    your euros into dollars first, so its euro rate is an estimate.</li>
+            </ul>
+
+            <h2 class="h4 mt-5">5. Changing euro bills</h2>
+            <p>Exchange houses set their own price for euros. On December 16, 2026, Rimini, an exchange house in
+                downtown Buenos Aires, posted these on <a href="https://www.rimini.com.ar/euro" target="_blank"
+                rel="noopener">its website</a>:</p>
+            <ul>
+                <li><strong>Euro bills in general:</strong> 1,760 pesos per euro. That's about 3% less than the Blue rate
+                    converted to euros, and about 7% less than Western Union before its fee.</li>
+                <li><strong>€200 and €500 bills:</strong> 1,608 pesos, about 9% less than other euro bills. Bring €50s
+                    or €100s instead.</li>
+            </ul>
+            <p>That's one house on one day, so ask for the price before you go.
+                <a href="https://arsrates.com/exchange-houses">Find a licensed exchange house</a>. Don't turn euros into dollars
+                just to change them here: you'd pay for two exchanges.</p>
+
+            <p class="mt-5 small text-muted">For information only, not financial advice. Fees and rates change. Paying a
+                different fee, or sending from another country? Tell us with the feedback button below.</p>
+
+            <div class="text-center my-4">
+                <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal"
+                    data-bs-target="#feedbackModal">Provide Feedback</button>
+            </div>
+
+            <!-- arsrates/app/templates/partials/feedback.html -->
+<div class="modal fade" id="feedbackModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Provide Feedback</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="feedbackForm" action="https://api.arsrates.com/api/feedback" method="POST">
+                    <div class="mb-3">
+                        <label for="feedbackEmail" class="form-label">Email (optional)</label>
+                        <input type="email" class="form-control" id="feedbackEmail" placeholder="your@email.com">
+                    </div>
+                    <div class="mb-3">
+                        <label for="feedbackText" class="form-label">Your Feedback</label>
+                        <textarea class="form-control" id="feedbackText" rows="4" required></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-secondary me-3" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-sm btn-primary" onclick="submitFeedback()">Submit
+                    Feedback</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    async function submitFeedback() {
+        const email = document.getElementById('feedbackEmail').value;
+        const feedbackText = document.getElementById('feedbackText').value;
+
+        if (!feedbackText.trim()) {
+            alert('Please enter your feedback');
+            return;
+        }
+
+        try {
+            const response = await fetch(`${window.APP_CONFIG.API_URL}/api/feedback`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    email: email || null,
+                    feedback_text: feedbackText
+                })
+            })
+            if (response.ok) {
+                alert('Thank you for your feedback!');
+                document.getElementById('feedbackForm').reset();
+                bootstrap.Modal.getInstance(document.getElementById('feedbackModal')).hide();
+            } else {
+                throw new Error('Failed to submit feedback');
+            }
+        } catch (error) {
+            alert('Error submitting feedback. Please try again.');
+            console.error('Error:', error);
+        }
+    }
+</script>
+        </main>
+        <!-- arsrates/app/templates/partials/footer.html -->
+<footer class="site-footer text-center my-4 px-3">
+    <div>Rates are for information only and may differ from what providers charge. Not financial advice.</div>
+    <div class="mt-1">© 2026 ARS Rates · <a href="https://arsrates.com/methodology">How we get these rates</a> · <a href="https://arsrates.com/history">Rate history</a> · <a href="https://www.youtube.com/@ARSRates" target="_blank" rel="noopener">Videos</a> · <a href="https://arsrates.com/privacy">Privacy</a></div>
+</footer>
+
+        <!-- arsrates/app/templates/partials/scripts.html -->
+<!-- Bootstrap Bundle JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- App Configuration and Authentication -->
+<script src="/static/js/config.js?v=a3ef942479"></script>
+<script src="/static/js/auth.js?v=966bb9e258"></script>
+
+<!-- Page view counting (after config.js, which sets APP_CONFIG.API_URL) -->
+<script src="/static/js/pageview.js?v=bf0c132e8b"></script>
+
+<!-- Add any other global utility functions after auth.js -->
+<script>
+// Add any global utility functions that aren't auth-related here
+</script>
+        <script>
+            (function () {
+                // Fees in euros seen on 2026-12-16, by amount sent; the text above repeats them, so update both
+                const WU_FEES = {
+                    DE: { 500: 25, 1500: 52.5 },
+                    ES: { 500: 17.5, 1500: 52.5 },
+                    FR: { 500: 15, 1500: 45 },
+                    IT: { 500: 17.5, 1500: 52.5 },
+                    NL: { 500: 12.5, 1500: 30 },
+                };
+                const OPTIONS = [
+                    { key: "TAPTAP", name: "TapTap Send", note: "to your Argentine account", fee: () => 2.49 },
+                    { key: "REMITLY", name: "Remitly", note: "to your Argentine account", fee: () => 2.49 },
+                    { key: "WISE", name: "Wise", note: "to your Argentine account", fee: (c, a) => ({ 500: 9.33, 1500: 26.33 })[a] },
+                    { key: "WU", name: "Western Union", note: "cash pickup", fee: (c, a) => WU_FEES[c][a] },
+                    { key: "VISA", name: "Visa or Mastercard", note: "paying by card", fee: () => 0 },
+                ];
+                const $ = (id) => document.getElementById(id);
+                let rates = null;
+
+                function render() {
+                    if (!rates) return;
+                    const country = $("country").value;
+                    const amount = Number($("amount").value);
+                    const rows = OPTIONS.map((o) => {
+                        const rate = rates[o.key] && rates[o.key].rate;
+                        const fee = o.fee(country, amount);
+                        // The fee is paid on top of the amount sent
+                        return { ...o, fee, net: rate > 0 ? (rate * amount) / (amount + fee) : null };
+                    }).sort((a, b) => (b.net || 0) - (a.net || 0));
+                    const best = rows[0].net;
+                    $("compareRows").replaceChildren(...rows.map((r) => {
+                        const tr = document.createElement("tr");
+                        tr.innerHTML = "<td><strong></strong><br><span class='small text-muted'></span></td>" +
+                            "<td class='text-end'></td><td class='text-end fw-semibold'></td><td class='text-end'></td>";
+                        tr.querySelector("strong").textContent = r.name;
+                        tr.querySelector("span").textContent = r.note;
+                        tr.children[1].textContent = r.fee ? `€${r.fee.toFixed(2)}` : "none";
+                        tr.children[2].textContent = r.net ? Math.round(r.net).toLocaleString("en-US") : "not available";
+                        tr.children[3].textContent = !r.net ? "" : r.net === best ? "best"
+                            : `−${((1 - r.net / best) * 100).toFixed(1)}%`;
+                        return tr;
+                    }));
+                }
+
+                $("country").addEventListener("change", render);
+                $("amount").addEventListener("change", render);
+
+                fetch("/static/data/current_rates.json", { cache: "no-store" })
+                    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+                    .then((data) => {
+                        if (!data.native || !data.native.EUR) throw new Error("no euro rates");
+                        rates = data.native.EUR;
+                        const when = new Date(data.timestamp).toLocaleString("en-US", {
+                            month: "short", day: "numeric", hour: "numeric", minute: "2-digit",
+                            timeZone: "America/Argentina/Buenos_Aires",
+                        });
+                        $("ratesStatus").textContent = `Rates as of ${when} Argentina time.`;
+                        render();
+                    })
+                    .catch(() => {
+                        $("ratesStatus").textContent = "Couldn't load today's rates. Try again in a minute, or see the euro table.";
+                    });
+            })();
+        </script>
+    </body>
+
+</html>
