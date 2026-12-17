@@ -153,8 +153,10 @@
             <h2 class="h5">About these numbers</h2>
             <ul class="small">
                 <li><strong>Sources:</strong> INDEC (Argentina's statistics institute) for inflation and prices, and the
-                    Labor Ministry for wages, through the government's
-                    <a href="https://datos.gob.ar" target="_blank" rel="noopener">open data</a>. Monthly, from December 2016,
+                    Labor Ministry for wages, mostly through the government's
+                    <a href="https://datos.gob.ar" target="_blank" rel="noopener">open data</a>. Food prices come
+                    straight from <a href="https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-5-31" target="_blank"
+                    rel="noopener">INDEC</a>. Monthly, from December 2016,
                     when INDEC's current price index starts (its 2007-2015 figures were widely discredited).
                     <span id="latestNote"></span></li>
                 <li><strong>Change (start = 100):</strong> the first month shown is set to 100 and every later month is
@@ -551,7 +553,8 @@
                     blueByMonth = monthlyAverages(h.first, buy.map((v, i) => (v != null ? v : sell[i])));
                     fromInput.min = toInput.min = pw.months[0];
                     fromInput.max = toInput.max = pw.months[pw.months.length - 1];
-                    $("latestNote").textContent = `Latest data: ${monthLabel(pw.meta.CPI.latest, true)} for prices, `
+                    $("latestNote").textContent = `Latest data: ${monthLabel(pw.meta.CPI.latest, true)} for inflation, `
+                        + `${monthLabel(pw.meta.ASADO.latest, true)} for food prices, `
                         + `${monthLabel(pw.meta.WAGE.latest, true)} for the average wage (so hours of work end there).`;
                     $("viewHelp").textContent = HELP[view];
                     setPreset(0);
